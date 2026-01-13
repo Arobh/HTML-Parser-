@@ -1,0 +1,265 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Grammar
+
+Rule 0     S' -> document
+Rule 1     document -> element
+Rule 2     element -> start_tag content end_tag
+Rule 3     content -> content node
+Rule 4     content -> <empty>
+Rule 5     node -> element
+Rule 6     node -> TEXT
+Rule 7     node -> IDENT
+Rule 8     start_tag -> LT IDENT attributes GT
+Rule 9     end_tag -> LT SLASH IDENT GT
+Rule 10    attributes -> attributes attribute
+Rule 11    attributes -> attribute
+Rule 12    attributes -> <empty>
+Rule 13    attribute -> IDENT EQUALS STRING
+
+Terminals, with rules where they appear
+
+EQUALS               : 13
+GT                   : 8 9
+IDENT                : 7 8 9 13
+LT                   : 8 9
+SLASH                : 9
+STRING               : 13
+TEXT                 : 6
+error                : 
+
+Nonterminals, with rules where they appear
+
+attribute            : 10 11
+attributes           : 8 10
+content              : 2 3
+document             : 0
+element              : 1 5
+end_tag              : 2
+node                 : 3
+start_tag            : 2
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . document
+    (1) document -> . element
+    (2) element -> . start_tag content end_tag
+    (8) start_tag -> . LT IDENT attributes GT
+
+    LT              shift and go to state 4
+
+    document                       shift and go to state 1
+    element                        shift and go to state 2
+    start_tag                      shift and go to state 3
+
+state 1
+
+    (0) S' -> document .
+
+
+
+state 2
+
+    (1) document -> element .
+
+    $end            reduce using rule 1 (document -> element .)
+
+
+state 3
+
+    (2) element -> start_tag . content end_tag
+    (3) content -> . content node
+    (4) content -> .
+
+    LT              reduce using rule 4 (content -> .)
+    TEXT            reduce using rule 4 (content -> .)
+    IDENT           reduce using rule 4 (content -> .)
+
+    content                        shift and go to state 5
+
+state 4
+
+    (8) start_tag -> LT . IDENT attributes GT
+
+    IDENT           shift and go to state 6
+
+
+state 5
+
+    (2) element -> start_tag content . end_tag
+    (3) content -> content . node
+    (9) end_tag -> . LT SLASH IDENT GT
+    (5) node -> . element
+    (6) node -> . TEXT
+    (7) node -> . IDENT
+    (2) element -> . start_tag content end_tag
+    (8) start_tag -> . LT IDENT attributes GT
+
+    LT              shift and go to state 9
+    TEXT            shift and go to state 12
+    IDENT           shift and go to state 10
+
+    start_tag                      shift and go to state 3
+    end_tag                        shift and go to state 7
+    node                           shift and go to state 8
+    element                        shift and go to state 11
+
+state 6
+
+    (8) start_tag -> LT IDENT . attributes GT
+    (10) attributes -> . attributes attribute
+    (11) attributes -> . attribute
+    (12) attributes -> .
+    (13) attribute -> . IDENT EQUALS STRING
+
+  ! shift/reduce conflict for IDENT resolved as shift
+    GT              reduce using rule 12 (attributes -> .)
+    IDENT           shift and go to state 13
+
+  ! IDENT           [ reduce using rule 12 (attributes -> .) ]
+
+    attributes                     shift and go to state 14
+    attribute                      shift and go to state 15
+
+state 7
+
+    (2) element -> start_tag content end_tag .
+
+    $end            reduce using rule 2 (element -> start_tag content end_tag .)
+    LT              reduce using rule 2 (element -> start_tag content end_tag .)
+    TEXT            reduce using rule 2 (element -> start_tag content end_tag .)
+    IDENT           reduce using rule 2 (element -> start_tag content end_tag .)
+
+
+state 8
+
+    (3) content -> content node .
+
+    LT              reduce using rule 3 (content -> content node .)
+    TEXT            reduce using rule 3 (content -> content node .)
+    IDENT           reduce using rule 3 (content -> content node .)
+
+
+state 9
+
+    (9) end_tag -> LT . SLASH IDENT GT
+    (8) start_tag -> LT . IDENT attributes GT
+
+    SLASH           shift and go to state 16
+    IDENT           shift and go to state 6
+
+
+state 10
+
+    (7) node -> IDENT .
+
+    LT              reduce using rule 7 (node -> IDENT .)
+    TEXT            reduce using rule 7 (node -> IDENT .)
+    IDENT           reduce using rule 7 (node -> IDENT .)
+
+
+state 11
+
+    (5) node -> element .
+
+    LT              reduce using rule 5 (node -> element .)
+    TEXT            reduce using rule 5 (node -> element .)
+    IDENT           reduce using rule 5 (node -> element .)
+
+
+state 12
+
+    (6) node -> TEXT .
+
+    LT              reduce using rule 6 (node -> TEXT .)
+    TEXT            reduce using rule 6 (node -> TEXT .)
+    IDENT           reduce using rule 6 (node -> TEXT .)
+
+
+state 13
+
+    (13) attribute -> IDENT . EQUALS STRING
+
+    EQUALS          shift and go to state 17
+
+
+state 14
+
+    (8) start_tag -> LT IDENT attributes . GT
+    (10) attributes -> attributes . attribute
+    (13) attribute -> . IDENT EQUALS STRING
+
+    GT              shift and go to state 18
+    IDENT           shift and go to state 13
+
+    attribute                      shift and go to state 19
+
+state 15
+
+    (11) attributes -> attribute .
+
+    GT              reduce using rule 11 (attributes -> attribute .)
+    IDENT           reduce using rule 11 (attributes -> attribute .)
+
+
+state 16
+
+    (9) end_tag -> LT SLASH . IDENT GT
+
+    IDENT           shift and go to state 20
+
+
+state 17
+
+    (13) attribute -> IDENT EQUALS . STRING
+
+    STRING          shift and go to state 21
+
+
+state 18
+
+    (8) start_tag -> LT IDENT attributes GT .
+
+    LT              reduce using rule 8 (start_tag -> LT IDENT attributes GT .)
+    TEXT            reduce using rule 8 (start_tag -> LT IDENT attributes GT .)
+    IDENT           reduce using rule 8 (start_tag -> LT IDENT attributes GT .)
+
+
+state 19
+
+    (10) attributes -> attributes attribute .
+
+    GT              reduce using rule 10 (attributes -> attributes attribute .)
+    IDENT           reduce using rule 10 (attributes -> attributes attribute .)
+
+
+state 20
+
+    (9) end_tag -> LT SLASH IDENT . GT
+
+    GT              shift and go to state 22
+
+
+state 21
+
+    (13) attribute -> IDENT EQUALS STRING .
+
+    GT              reduce using rule 13 (attribute -> IDENT EQUALS STRING .)
+    IDENT           reduce using rule 13 (attribute -> IDENT EQUALS STRING .)
+
+
+state 22
+
+    (9) end_tag -> LT SLASH IDENT GT .
+
+    $end            reduce using rule 9 (end_tag -> LT SLASH IDENT GT .)
+    LT              reduce using rule 9 (end_tag -> LT SLASH IDENT GT .)
+    TEXT            reduce using rule 9 (end_tag -> LT SLASH IDENT GT .)
+    IDENT           reduce using rule 9 (end_tag -> LT SLASH IDENT GT .)
+
+WARNING: 
+WARNING: Conflicts:
+WARNING: 
+WARNING: shift/reduce conflict for IDENT in state 6 resolved as shift
